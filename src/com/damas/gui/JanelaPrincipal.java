@@ -9,7 +9,7 @@ public class JanelaPrincipal extends JFrame {
     private Jogo jogo;
     private boolean primeiroClique = true;
     private CasaGUI origem;
-    private TabuleiroGUI tabuleiroGUI;
+    private final TabuleiroGUI tabuleiroGUI;
 
     public JanelaPrincipal() {
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

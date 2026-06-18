@@ -15,7 +15,7 @@ public class Jogador {
         pontos = 0;
     }
 
-    // ✅ simplificado, sem if redundante
+    
     private boolean validarNome(String nome) {
         return nome.length() <= 16;
     }
@@ -36,8 +36,8 @@ public class Jogador {
         return nome;
     }
 
-    // Nome é final, então não pode ser alterado
+    
     public void setNome(String nome) {
-        // Método mantido apenas para compatibilidade, mas não altera nada
+        
     }
 }

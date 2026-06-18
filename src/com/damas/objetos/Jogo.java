@@ -19,7 +19,7 @@ public class Jogo {
     }
 
     private void inicializarPecas() {
-        // Posiciona peças brancas (linhas 0 a 2)
+       
         for (int y = 0; y < 3; y++) {
             for (int x = 0; x < 8; x++) {
                 if ((x + y) % 2 != 0) {
@@ -28,7 +28,7 @@ public class Jogo {
                 }
             }
         }
-        // Posiciona peças vermelhas (linhas 5 a 7)
+       
         for (int y = 5; y < 8; y++) {
             for (int x = 0; x < 8; x++) {
                 if ((x + y) % 2 != 0) {

@@ -1,10 +1,9 @@
 package com.damas.gui;
 
-import javax.swing.*;
+import com.damas.objetos.Peca;
 import java.awt.*;
 import java.awt.event.ActionListener;
-
-import com.damas.objetos.Peca;
+import javax.swing.*;
 
 public class CasaGUI extends JButton {
     private final int x;
@@ -30,10 +29,10 @@ public class CasaGUI extends JButton {
     public int getPosicaoX() { return x; }
     public int getPosicaoY() { return y; }
 
-    // Método genérico com polimorfismo
+    
     public void desenhar(Peca peca) {
         if (peca != null) {
-            peca.desenhar(this); // cada peça decide como se desenhar
+            peca.desenhar(this); 
         } else {
             apagarPeca();
         }

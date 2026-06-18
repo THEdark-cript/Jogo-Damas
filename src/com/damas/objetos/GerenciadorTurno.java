@@ -3,7 +3,7 @@ package com.damas.objetos;
 public class GerenciadorTurno {
     private final Jogador  jogadorUm;
     private final Jogador jogadorDois;
-    private int vezAtual; // 1 = jogadorUm, 2 = jogadorDois
+    private int vezAtual; 
 
     public GerenciadorTurno(Jogador jogadorUm, Jogador jogadorDois) {
         this.jogadorUm = jogadorUm;

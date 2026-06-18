@@ -8,11 +8,12 @@ public class RegrasJogo {
         return 0;
     }
 
-    public boolean podePromover(Peca peca, Casa destino) {
-        if (peca instanceof Pedra) {
-            if (peca.getCor() == Cor.BRANCA && destino.getY() == 7) return true;
-            if (peca.getCor() == Cor.VERMELHA && destino.getY() == 0) return true;
-        }
-        return false;
+   public boolean podePromover(Peca peca, Casa destino) {
+    if (!peca.isDama()) {
+        if (peca.getCor() == Cor.BRANCA && destino.getY() == 7) return true;
+        if (peca.getCor() == Cor.VERMELHA && destino.getY() == 0) return true;
     }
+    return false;
+}
+
 }
