@@ -2,28 +2,22 @@ package com.damas.objetos;
 
 /**
  * Jogador, recebe um nome e armazena os pontos
- * @author João Victor da S. Cirilo {@link joao.cirilo@academico.ufpb.br}
+ * @author João Victor da S. Cirilo
  */
 public class Jogador {
     public static final String DEFAULT_NAME = "Anônimo";
     
-    private String nome;
+    private final String nome;
     private int pontos;
 
-    public Jogador (String nome) {
-
-        if (validarNome(nome)) {
-            this.nome = nome;
-        } else {
-            this.nome = DEFAULT_NAME;
-        }
-
+    public Jogador(String nome) {
+        this.nome = validarNome(nome) ? nome : DEFAULT_NAME;
         pontos = 0;
     }
 
+    // ✅ simplificado, sem if redundante
     private boolean validarNome(String nome) {
-        if (nome.length() > 16) return false;
-        return true;
+        return nome.length() <= 16;
     }
 
     public void addPonto() {
@@ -42,8 +36,8 @@ public class Jogador {
         return nome;
     }
 
+    // Nome é final, então não pode ser alterado
     public void setNome(String nome) {
-        validarNome(nome);
+        // Método mantido apenas para compatibilidade, mas não altera nada
     }
-
 }

@@ -1,45 +1,30 @@
 package com.damas.gui;
 
-import java.awt.Color;
-import javax.swing.JPanel;
+import com.damas.objetos.*;
+import java.awt.*;
+import java.awt.event.ActionListener;
+import javax.swing.*;
 
-import com.damas.objetos.Casa;
-import com.damas.objetos.Dama;
-import com.damas.objetos.Jogo;
-import com.damas.objetos.Pedra;
-import com.damas.objetos.Tabuleiro;
-
-/**
- * Interface Grafica do Tabuleiro do jogo.
- * 
- * @author Alan Moraes &lt;alan@ci.ufpb.br&gt;
- * @author Leonardo Villeth &lt;lvilleth@cc.ci.ufpb.br&gt;
- */
 public class TabuleiroGUI extends JPanel {
 
-    private JanelaPrincipal janela;
-    private CasaGUI[][] casas;
-
-    public TabuleiroGUI() {
-    }
+    private final JanelaPrincipal janela;
+    private final CasaGUI[][] casas;
+    private final Color COR_CLARA = new Color(255, 255, 250);
+    private final Color COR_ESCURA = new Color(87, 168, 124);
 
     public TabuleiroGUI(JanelaPrincipal janela) {
         this.janela = janela;
-        initComponents();
+        this.casas = new CasaGUI[8][8];
+        setLayout(new GridLayout(8, 8));
         criarCasas();
     }
 
-    /**
-     * Preenche o tabuleiro com 64 casas
-     */
     private void criarCasas() {
-        casas = new CasaGUI[8][8];
-        // De cima para baixo
         for (int y = 7; y >= 0; y--) {
-            // Da esquerda para a direita
             for (int x = 0; x < 8; x++) {
                 Color cor = calcularCor(x, y);
-                CasaGUI casa = new CasaGUI(x, y, cor, this);
+                ActionListener listener = e -> janela.reagir((CasaGUI) e.getSource());
+                CasaGUI casa = new CasaGUI(x, y, cor, listener);
                 casas[x][y] = casa;
                 add(casa);
             }
@@ -47,59 +32,20 @@ public class TabuleiroGUI extends JPanel {
     }
 
     private Color calcularCor(int x, int y) {
-        // linha par
-        if (x % 2 == 0) {
-            // coluna �mpar
-            if (y % 2 == 0) {
-                return CasaGUI.COR_ESCURA;
-            }
-            // coluna impar
-            else {
-                return CasaGUI.COR_CLARA;
-            }
-        }
-        // linha �mpar
-        else {
-            // coluna par
-            if (y % 2 == 0) {
-                return CasaGUI.COR_CLARA;
-            }
-            // coluna �mpar
-            else {
-                return CasaGUI.COR_ESCURA;
-            }
-        }
-
-        // codigo acima em uma linha
-        // return (i%2 + j%2)%2 == 0 ? CasaGUI.COR_ESCURA : CasaGUI.COR_CLARA;
+        return (x + y) % 2 == 0 ? COR_CLARA : COR_ESCURA;
     }
 
     public void atualizar(Jogo jogo) {
+        Tabuleiro tabuleiro = jogo.getTabuleiro();
         for (int x = 0; x < 8; x++) {
             for (int y = 0; y < 8; y++) {
                 CasaGUI casaGUI = casas[x][y];
-                
-                Tabuleiro tabuleiro = jogo.getTabuleiro();
                 Casa casa = tabuleiro.getCasa(x, y);
-                if (casa.possuiPeca()) {
-                    Pedra peca = casa.getPeca();
+                Peca peca = casa.getPeca();
 
-                    switch (peca.getTipo()) {
-                        case Pedra.PEDRA_BRANCA:
-                            casaGUI.desenharPedraBranca();
-                            break;
-                        case Dama.DAMA_BRANCA:
-                            casaGUI.desenharDamaBranca();
-                            break;
-                        case Pedra.PEDRA_VERMELHA:
-                            casaGUI.desenharPedraVermelha();
-                            break;
-                        case Dama.DAMA_VERMELHA:
-                            casaGUI.desenharDamaVermelha();
-                            break;
-                    }
-                }
-                else {
+                if (peca != null) {
+                    casaGUI.desenhar(peca); // polimorfismo resolve qual ícone usar
+                } else {
                     casaGUI.apagarPeca();
                 }
             }
@@ -108,9 +54,5 @@ public class TabuleiroGUI extends JPanel {
 
     public JanelaPrincipal getJanela() {
         return janela;
-    }
-
-    private void initComponents() {
-        setLayout(new java.awt.GridLayout(8, 8));
     }
 }

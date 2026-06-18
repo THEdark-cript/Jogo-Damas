@@ -1,32 +1,59 @@
 package com.damas.objetos;
 
-/**
- * Dama do jogo.
- * <p>Recebe uma casa e um tipo associado</p>
- * @author João Victor da S. Cirilo {@link joao.cirilo@academico.ufpb.br}
- */
-public class Dama extends Pedra{
+import com.damas.gui.CasaGUI;
+import javax.swing.ImageIcon;
 
-    /**
-     * @param casa Objeto Casa
-     * @param tipo int tipo de peça (1 = Dama Branca, 3 = Dama vermelha) 
-     */
-    public Dama(Casa casa, int tipo) {
-        super(casa, tipo);
+/**
+ * Representa uma Dama do jogo.
+ * Possui uma casa e uma cor associada.
+ */
+public class Dama implements Peca {
+
+    private Casa casa;
+    private final Cor cor;
+
+    public Dama(Cor cor) {
+        this.cor = cor;
+        // ❌ não chamamos casa.setPeca(this) aqui
     }
 
-    /**
-     * Movimento da Dama que pode andar várias casas na diagonal
-     * @param destino
-     * @return boolean. True se puder ser movida e false se não 
-     */
-   @Override
+    @Override
+    public Cor getCor() {
+        return cor;
+    }
+
+    @Override
+    public Casa getCasa() {
+        return casa;
+    }
+
+    @Override
+    public void setCasa(Casa casa) {
+        this.casa = casa;
+        casa.setPeca(this); // ✅ registra a peça depois da inicialização
+    }
+
+    @Override
+    public void mover(Casa destino) {
+        casa.removerPeca();
+        destino.setPeca(this);
+        casa = destino;
+    }
+
+    @Override
     public boolean isMovimentoValido(Casa destino) {
-        int distanciaX = Math.abs((destino.getX() - casa.getX()));
-        int distanciaY = Math.abs((destino.getY() - casa.getY()));
+        int distanciaX = Math.abs(destino.getX() - casa.getX());
+        int distanciaY = Math.abs(destino.getY() - casa.getY());
+        // Dama pode andar várias casas na diagonal
+        return distanciaX == distanciaY;
+    }
 
-        if (distanciaX == distanciaY) return true;
-
-        return false;
+    @Override
+    public void desenhar(CasaGUI casaGUI) {
+        if (cor == Cor.BRANCA) {
+            casaGUI.setIcon(new ImageIcon(getClass().getResource("/resources/dama_branca.png")));
+        } else {
+            casaGUI.setIcon(new ImageIcon(getClass().getResource("/resources/dama_vermelha.png")));
+        }
     }
 }

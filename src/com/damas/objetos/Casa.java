@@ -2,56 +2,46 @@ package com.damas.objetos;
 
 /**
  * Representa uma Casa do tabuleiro.
- * Possui uma posi�ao (i,j) e pode conter uma Pe�a.
- * 
- * @author Alan Moraes &lt;alan@ci.ufpb.br&gt;
- * @author Leonardo Villeth &lt;lvilleth@cc.ci.ufpb.br&gt;
+ * Possui uma posição (x,y) e pode conter uma Peça.
  */
 public class Casa {
-
-    private int x;
-    private int y;
-    private Pedra peca;
+    private final int x;
+    private final int y;
+    private Peca peca; // agora genérico, aceita Pedra, Dama ou qualquer outra peça
 
     public Casa(int x, int y) {
         this.x = x;
         this.y = y;
-        this.peca = null;
     }
-    
+
     /**
-     * @param peca a Pe�ça a ser posicionada nesta Casa.
+     * Posiciona uma peça nesta casa.
      */
-    public void colocarPeca(Pedra peca) {
+    public void setPeca(Peca peca) {
         this.peca = peca;
     }
 
     /**
-     * Remove a peca posicionada nesta casa, se houver.
+     * Remove a peça posicionada nesta casa, se houver.
      */
     public void removerPeca() {
-        peca = null;
+        this.peca = null;
     }
-    
+
     /**
-     * @return a Peca posicionada nesta Casa, ou Null se a casa estiver livre.
+     * @return a peça posicionada nesta Casa, ou null se estiver livre.
      */
-    public Pedra getPeca() {
+    public Peca getPeca() {
         return peca;
     }
-    
+
     /**
-     * @return true se existe uma peça nesta casa, caso contrario false.
+     * @return true se existe uma peça nesta casa, caso contrário false.
      */
     public boolean possuiPeca() {
         return peca != null;
     }
 
-    public int getX() {
-        return x;
-    }
-
-    public int getY() {
-        return y;
-    }
+    public int getX() { return x; }
+    public int getY() { return y; }
 }

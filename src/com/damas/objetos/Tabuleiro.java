@@ -1,48 +1,51 @@
 package com.damas.objetos;
 
 /**
- * O Tabuleiro do jogo.
- * Responsável por armazenar as 64 casas do jogo.
- * @author Alan Moraes &lt;alan@ci.ufpb.br&gt;
- * @author Leonardo Villeth &lt;lvilleth@cc.ci.ufpb.br&gt;
+ * Representa o tabuleiro do jogo de damas.
+ * Responsável por armazenar as 64 casas.
  */
-
 public class Tabuleiro {
-    
+
     public static final int MAX_LINHAS = 8;
     public static final int MAX_COLUNAS = 8;
-    
-    public static final int X_ESQUERDA = -1;
-    public static final int X_DIREITA = 1;
-    public static final int Y_BAIXO = -1;
-    public static final int Y_CIMA = 1;
-    
- 
-    private Casa[][] casas;
+
+    private final Casa[][] casas;
 
     public Tabuleiro() {
-        montarTabuleiro();
+        casas = new Casa[MAX_LINHAS][MAX_COLUNAS];
+        inicializarCasas();
     }
 
     /**
-     * Adiciona as Casas no tabuleiro
+     * Inicializa todas as casas do tabuleiro.
      */
-    private void montarTabuleiro() {
-        casas = new Casa[MAX_LINHAS][MAX_COLUNAS];
+    private void inicializarCasas() {
         for (int x = 0; x < MAX_LINHAS; x++) {
             for (int y = 0; y < MAX_COLUNAS; y++) {
-                Casa casa = new Casa(x, y);
-                casas[x][y] = casa;
+                casas[x][y] = new Casa(x, y);
             }
         }
     }
 
     /**
+     * Retorna a casa na posição (x, y).
+     * Lança exceção se as coordenadas forem inválidas.
+     *
      * @param x linha
      * @param y coluna
-     * @return Casa na posicao (x,y)
+     * @return Casa na posição solicitada
      */
     public Casa getCasa(int x, int y) {
+        validarCoordenadas(x, y);
         return casas[x][y];
+    }
+
+    /**
+     * Verifica se as coordenadas estão dentro dos limites do tabuleiro.
+     */
+    private void validarCoordenadas(int x, int y) {
+        if (x < 0 || x >= MAX_LINHAS || y < 0 || y >= MAX_COLUNAS) {
+            throw new IllegalArgumentException("Coordenadas fora do tabuleiro: (" + x + "," + y + ")");
+        }
     }
 }
