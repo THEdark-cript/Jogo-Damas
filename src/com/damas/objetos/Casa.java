@@ -1,6 +1,5 @@
 package com.damas.objetos;
 
-// Representa uma posição do tabuleiro e pode conter uma peça.
 public class Casa {
 
     private int x;

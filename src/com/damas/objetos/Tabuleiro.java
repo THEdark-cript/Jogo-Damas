@@ -41,7 +41,7 @@ public class Tabuleiro {
         }
     }
 
-    // Reúne a validação e a transformação que antes estavam separadas em Jogo.
+    
     public void transformarPedraParaDama(Casa casa) {
         Peca peca = casa.getPeca();
 

@@ -2,13 +2,12 @@ package com.damas.objetos;
 
 import java.util.ArrayList;
 
-// Reúne os métodos de validação que antes estavam na classe Jogo.
-public class ValidadorMovimento {
+public class ValidarMove {
     
     private Tabuleiro tabuleiro;
     private ArrayList<Casa> pecasAComer;
 
-    public ValidadorMovimento(Tabuleiro tabuleiro) {
+    public ValidarMove(Tabuleiro tabuleiro) {
         this.tabuleiro = tabuleiro;
         this.pecasAComer = new ArrayList<Casa>();
     }

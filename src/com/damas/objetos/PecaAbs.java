@@ -1,12 +1,12 @@
 package com.damas.objetos;
 
 // Centraliza o estado e o comportamento realmente comum das peças.
-public abstract class PecaAbstrata implements Peca {
+public abstract class PecaAbs implements Peca {
 
     protected Casa casa;
     protected CorPeca cor;
 
-    public PecaAbstrata(Casa casa, CorPeca cor) {
+    public PecaAbs(Casa casa, CorPeca cor) {
         this.casa = casa;
         this.cor = cor;
         casa.colocarPeca(this);

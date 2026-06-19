@@ -12,13 +12,13 @@ public class Jogo {
     private int jogadas = 0;
     private int jogadasSemComerPeca = 0;
     private Casa casaBloqueadaOrigem;
-    private ValidadorMovimento validadorMovimento;
+    private ValidarMove validarMove;
 
     public Jogo() {
         tabuleiro = new Tabuleiro();
         jogadorUm = new Jogador("player branco", CorPeca.BRANCA);
         jogadorDois = new Jogador("player vermelho", CorPeca.VERMELHA);
-        validadorMovimento = new ValidadorMovimento(tabuleiro);
+        validarMove = new ValidarMove(tabuleiro);
 
         vezAtual = 1;
         jogadas = 0;
@@ -38,13 +38,13 @@ public class Jogo {
                 (getVez() == 2 && jogadorDois.controla(peca))) {
 
                 if (peca.isMovimentoValido(destino)) {
-                    if (validadorMovimento.simularMovimentoEValidar(origem, destino)) {
+                    if (validarMove.simularMovimentoEValidar(origem, destino)) {
                         peca.mover(destino);
 
-                        if (validadorMovimento.getPecasAComer().size() > 0) {
+                        if (validarMove.getPecasAComer().size() > 0) {
                             comerPecas();
 
-                            if (validadorMovimento.deveContinuarJogando(destino)) {
+                            if (validarMove.deveContinuarJogando(destino)) {
                                 casaBloqueadaOrigem = destino;
                             } else {
                                 trocarDeVez();
@@ -61,8 +61,8 @@ public class Jogo {
             }
         } else {
             if (origem.equals(casaBloqueadaOrigem)) {
-                if (validadorMovimento.simularMovimentoEValidar(origem, destino)) {
-                    if (validadorMovimento.getPecasAComer().size() != 0) {
+                if (validarMove.simularMovimentoEValidar(origem, destino)) {
+                    if (validarMove.getPecasAComer().size() != 0) {
                         casaBloqueadaOrigem = null;
                         moverPeca(origemX, origemY, destinoX, destinoY);
                     }
@@ -73,7 +73,7 @@ public class Jogo {
 
     // Permanece em Jogo porque altera pontuação e estado da partida.
     private void comerPecas() {
-        ArrayList<Casa> pecasAComer = validadorMovimento.getPecasAComer();
+        ArrayList<Casa> pecasAComer = validarMove.getPecasAComer();
         int pecasComidas = pecasAComer.size();
 
         if (getVez() == 1) jogadorUm.addPonto(pecasComidas);

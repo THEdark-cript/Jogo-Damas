@@ -1,6 +1,5 @@
 package com.damas.objetos;
 
-// Representa a cor e o sentido normal de movimento da peça.
 public enum CorPeca {
     BRANCA(1),
     VERMELHA(-1);

@@ -3,7 +3,7 @@ package com.damas.gui;
 import com.damas.objetos.Jogo;
 
 // Contém o texto que antes era montado pelo toString de Jogo.
-public class FormatadorJogo {
+public class FormatGame {
 
     public String formatar(Jogo jogo) {
         String retorno = "Vez: ";

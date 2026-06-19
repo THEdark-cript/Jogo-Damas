@@ -1,6 +1,6 @@
 package com.damas.objetos;
 
-public class RegraMovimentoDama implements RegraMovimento {
+public class RegraMoveDama implements RegraMovimento {
     @Override
     public boolean isMovimentoValido(Casa origem, Casa destino) {
         int dx = Math.abs(destino.getX() - origem.getX());

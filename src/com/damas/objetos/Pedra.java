@@ -1,7 +1,7 @@
 package com.damas.objetos;
 
 // Representa uma pedra comum.
-public class Pedra extends PecaAbstrata {
+public class Pedra extends PecaAbs {
 
     public Pedra(Casa casa, CorPeca cor) {
         super(casa, cor);

@@ -11,14 +11,14 @@ import com.damas.objetos.Jogo;
 public class JanelaPrincipal extends JFrame {
 
     private Jogo jogo;
-    private FormatadorJogo formatadorJogo;
+    private FormatGame formatadorJogo;
     private boolean primeiroClique;
     private CasaGUI casaClicadaOrigem;
     private CasaGUI casaClicadaDestino;
 
     public JanelaPrincipal() {
         initComponents();
-        this.formatadorJogo = new FormatadorJogo();
+        this.formatadorJogo = new FormatGame();
         this.primeiroClique = true;
         this.casaClicadaOrigem = null;
         this.casaClicadaDestino = null;
