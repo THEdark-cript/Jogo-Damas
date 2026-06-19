@@ -2,7 +2,7 @@ package com.damas.objetos;
 
 import java.util.ArrayList;
 
-// Coordena a partida e delega as validações aos objetos responsáveis.
+
 public class Jogo {
 
     private Tabuleiro tabuleiro;

@@ -1,6 +1,6 @@
 package com.damas.objetos;
 
-// Representa uma dama e sobrescreve apenas o movimento específico.
+
 public class Dama extends PecaAbs {
 
     public Dama(Casa casa, CorPeca cor) {

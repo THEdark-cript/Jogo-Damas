@@ -1,6 +1,6 @@
 package com.damas.objetos;
 
-// Contrato comum das peças do jogo.
+
 public interface Peca {
 
     void mover(Casa destino);

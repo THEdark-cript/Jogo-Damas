@@ -1,6 +1,6 @@
 package com.damas.objetos;
 
-// Representa um jogador, sua cor e sua pontuação.
+
 public class Jogador {
 
     public static final String DEFAULT_NAME = "Anônimo";

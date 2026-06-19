@@ -1,6 +1,6 @@
 package com.damas.objetos;
 
-// Armazena as casas, posiciona as peças e verifica os limites do tabuleiro.
+
 public class Tabuleiro {
 
     private static final int MAX_LINHAS = 8;
@@ -22,7 +22,7 @@ public class Tabuleiro {
         }
     }
 
-    // Método colocarPecas movido da classe Jogo.
+    
     public void colocarPecas() {
         for (int x = 0; x < MAX_LINHAS; x++) {
             for (int y = 0; y < 3; y++) {

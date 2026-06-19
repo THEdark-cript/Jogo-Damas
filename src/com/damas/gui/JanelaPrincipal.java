@@ -1,24 +1,23 @@
 package com.damas.gui;
 
+import com.damas.objetos.Jogo;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 
-import com.damas.objetos.Jogo;
-
 // Tela do jogo e responsável por reagir aos cliques do jogador.
 public class JanelaPrincipal extends JFrame {
 
     private Jogo jogo;
-    private FormatGame formatadorJogo;
+    private FormatGame formatgame;
     private boolean primeiroClique;
     private CasaGUI casaClicadaOrigem;
     private CasaGUI casaClicadaDestino;
 
     public JanelaPrincipal() {
         initComponents();
-        this.formatadorJogo = new FormatGame();
+        this.formatgame = new FormatGame();
         this.primeiroClique = true;
         this.casaClicadaOrigem = null;
         this.casaClicadaDestino = null;
@@ -34,7 +33,7 @@ public class JanelaPrincipal extends JFrame {
         menuStatus.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                JOptionPane.showMessageDialog(null, formatadorJogo.formatar(jogo));
+                JOptionPane.showMessageDialog(null, formatgame.formatar(jogo));
             }
         });
 

@@ -1,6 +1,6 @@
 package com.damas.objetos;
 
-// Centraliza o estado e o comportamento realmente comum das peças.
+
 public abstract class PecaAbs implements Peca {
 
     protected Casa casa;
